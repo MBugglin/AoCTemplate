@@ -1,0 +1,443 @@
+<html>
+<head>
+	<title>Advent</title>
+	<style>
+		.hidden {
+			display: none;
+		}
+	</style>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script type="text/javascript">
+		var fileContents;
+		
+		function loadContents(day, part) {
+			let contents = $(fileContents).find("day:contains('" + day + "') ~ part:contains('" + part + "') ~ content");
+			$('#content').empty();
+			for (let content of contents) {
+				let option = document.createElement('option');
+				let contentName = content.attributes.name.nodeValue;
+				option.id = "content_" + contentName;
+				option.text = contentName;
+				option.value = contentName;
+				$('#content').append(option);
+			}
+		}
+		
+		function loadParts(day) {
+			let parts = $(fileContents).find("day:contains('" + day + "') ~ part");
+			$('#part').empty();
+			for (let part of parts) {
+				let option = document.createElement('option');
+				option.id = "part" + part.textContent;
+				option.text = part.textContent;
+				option.value = parseInt(part.textContent, 10);
+				$('#part').append(option);
+			}
+			let part = $('#part').val();
+			loadContents(day, part);
+		}
+		
+		$(document).ready(() => {
+			$('#inputFile').on('change', (e) => {
+				let file = e.target.files[0];
+				let reader = new FileReader();
+				reader.addEventListener('load',(evt) => {
+					let parser = new DOMParser();
+					fileContents = $.parseXML(evt.target.result);
+					let challenges = $(fileContents).find('challenge');
+					$('#day').empty();
+					for (let challenge of challenges) {
+						let day = $(challenge).find('day').text();
+						let option = document.createElement('option');
+						option.id = "day" + day;
+						option.text = day;
+						option.value = parseInt(day, 10);
+						$('#day').append(option);
+					}
+					let day = $('#day').val();
+					loadParts(day);
+					$('#options').removeClass('hidden');
+				});
+				if (typeof file !== "undefined") {
+					reader.readAsText(file);
+				}
+			});
+			
+			$('#day').on('change', (e) => {
+				loadParts(e.target.value);
+			});
+			
+			$('#part').on('change', (e) => {
+				loadContents($('#day').val(), e.target.value);
+			});
+			
+			$('#run').on('click', (e) => {
+				let answer = 0;
+				let day = $('#day').val();
+				let part = $('#part').val();
+				let contentName = $('#content').val();
+				let content = $(fileContents).find("day:contains('" + day +
+					"') ~ part:contains('" + part +
+					"') ~ content[name='" + contentName + "']")[0];
+				let startTime = null, endTime = null;
+				if ($('#useStopwatch').is(':checked')) {
+					startTime = new Date();
+				} else {
+					$('#stopwatch').addClass('hidden');
+				}
+				$('#correct_answer, #incorrect_answer').addClass('hidden');
+				switch(day) {
+					case "1":
+						/*1. Retrieve contents of input selected.
+						  2. Check which part was selected.
+						  3. Call function.
+						  4. Set result to answer variable.*/
+						break;
+					case "2":
+						//Example
+						//answer = runAlgorithm(content.textContent.split(/\n/g), part === "2");
+						break;
+					case "3":
+						break;
+					case "4":
+						break;
+					case "5":
+						break;
+					case "6":
+						break;
+					case "7":
+						break;
+					case "8":
+						break;
+					case "9":
+						break;
+					case "10":
+						break;
+					case "11":
+						break;
+					case "12":
+						break;
+					case "13":
+						break;
+					case "14":
+						break;
+					case "15":
+						break;
+					case "16":
+						break;
+					case "17":
+						break;
+					case "18":
+						break;
+					case "19":
+						break;
+					case "20":
+						break;
+					case "21":
+						break;
+					case "22":
+						break;
+					case "23":
+						break;
+					case "24":
+						break;
+					case "25":
+						break;
+				}
+				if (startTime !== null) {
+					endTime = new Date();
+					$('#elapsedTime').text((Math.abs(startTime.getTime() - endTime.getTime()) / 1000) + "s");
+					$('#stopwatch').removeClass('hidden');
+				}
+				if (answer.hasOwnProperty(length) && answer.length === 2) {
+					$('#answer').text(answer[0]);
+					$('#answer_unformatted').text(answer[1]);
+					answer = answer[0];
+				} else if (isNaN(answer)) {
+					$('#answer_unformatted').text(answer);
+				} else {
+					$('#answer').text(answer);
+				}
+				let expectedAnswer = null;
+				if (part === "1" && content.hasAttribute('partOneExpectedAnswer')) {
+					expectedAnswer = content.attributes.partOneExpectedAnswer.nodeValue;
+				} else if (part === "2" && content.hasAttribute('partTwoExpectedAnswer')) {
+					expectedAnswer = content.attributes.partTwoExpectedAnswer.nodeValue;
+				}
+				if (expectedAnswer !== null) {
+					let answerString = answer.toString();
+					if (answerString === expectedAnswer) {
+						$('#correct_answer').removeClass('hidden');
+					} else {
+						$('#incorrect_answer').removeClass('hidden');
+					}
+				}
+			});
+		});
+		
+		//Helpers
+		//Reusable functions go here.
+		const getMax = (a, b) => Math.max(a, b);
+		const getMin = (a, b) => Math.min(a, b);
+		const getSum = (a, b) => a + b;
+		const getProduct = (a, b) => a * b;
+		const sortAscending = (a, b) => a - b;
+		const sortDescending = (a, b) => b - a;
+		const digits = (a) => Math.max(Math.floor(Math.log(Math.abs(a)) * Math.LOG10E), 0) + 1;
+		const toInt = (n) => parseInt(n, 10);
+		// Only use toLong() as a last resort. In most circumstances, you're doing something wrong if you need this!
+		const toLong = (n) => BigInt(parseInt(n, 10));
+		// Set operations for Chrome
+		const union = (a, b) => new Set([...a, ...b]);
+		const intersection = (a, b) => new Set(Array.from(a).filter((n) => b.has(n)));
+		const difference = (a, b) => new Set(Array.from(a).filter((n) => !b.has(n)));
+		
+		// Calculates greatest common denominator between 2 numbers.
+		function gcd(a, b) {
+			return !b ? a : gcd(b, a % b);
+		}
+		
+		// Calculates least common multiple between 2 numbers.
+		function lcm(a, b) {
+			return a * b / gcd(a, b);
+		}
+		
+		// Standard modulo operator, where remainder is always positive.
+		function mod(a, b) {
+			let remainder = a % b;
+			if (remainder < 0) {
+				return remainder + b;
+			} else {
+				return remainder;
+			}
+		}
+		
+		// Performs binary search on a list for the specified value using the provided conditional lambda. Only the
+		// first 3 parameters are needed in the initial call. lambda should return a negative number if value is
+		// earlier in the list, positive number if later in the list, or 0 if value is found.
+		function binarySearch(list, lambda, value, leftIndex, rightIndex) {
+			if (typeof(leftIndex) === 'undefined') {
+				leftIndex = 0;
+			}
+			if (typeof(rightIndex) === 'undefined') {
+				rightIndex = list.length - 1;
+			}
+			if (leftIndex === rightIndex) {
+				return leftIndex;
+			}
+			let halfIndex = leftIndex + Math.floor((rightIndex - leftIndex) / 2);
+			let result = lambda(list[halfIndex], list[halfIndex + 1], value);
+			if (result < 0) {
+				return binarySearch(list, lambda, value, leftIndex, halfIndex);
+			} else if (result > 0) {
+				return binarySearch(list, lambda, value, halfIndex + 1, rightIndex);
+			} else {
+				return halfIndex;
+			}
+		}
+		
+		// Return the numeric result of the quadratic formula in a 2-length array, either as 2 numbers if real,
+		// or 2 strings if imaginary.
+		function quadraticFormula(a, b, c) {
+			let radicand = Math.pow(b, 2);
+			for (let i = 1; i <= 4; i++) {
+				radicand -= a * c;
+			}
+			let leftSide = -1 * b;
+			if (radicand >= 0) {
+				return [
+					(leftSide + Math.sqrt(radicand)) / 2 / a,
+					(leftSide - Math.sqrt(radicand)) / 2 / a
+				];
+			} else {
+				return [
+					"(" + leftSide + " + " + Math.sqrt(-1 * radicand) + "i) / (2 * " + a + ")",
+					"(" + leftSide + " - " + Math.sqrt(-1 * radicand) + "i) / (2 * " + a + ")"
+				];
+			}
+		}
+		
+		// Counts the number of cells in the provided matrix that are positive numbers. Yes, this scenario pops up
+		// more often than you'd think...
+		function getFilledCellsCount(grid) {
+			return grid.reduce(
+				(xTotal, xCurr) => xTotal + xCurr.reduce(
+					(yTotal, yCurr) => {
+						if (yCurr > 0) {
+							return yTotal + 1;
+						} else {
+							return yTotal;
+						}
+					}, 0
+				), 0
+			);
+		}
+		
+		// Converts the matrix into a format more suitable for displaying on the screen.
+		function collapseGrid(grid) {
+			return grid.reduce(
+				(acc, curr) => acc + curr.reduce(getSum) + "\r\n", ""
+			);
+		}
+		
+		function parseNumberedLines(line, separator) {
+			let numbers = line.split(separator);
+			return numbers.map(toInt);
+		}
+		
+		function parseNumberedGrid(input, lambda, separator) {
+			for (let i = 0; i < input.length; i++) {
+				lambda(parseNumberedLines(input[i], separator), i);
+			}
+		}
+		
+		// Tracks current position and facing direction.
+		class Position {
+			static get NORTH() {
+				return 0;
+			}
+			static get EAST() {
+				return 1;
+			}
+			static get SOUTH() {
+				return 2;
+			}
+			static get WEST() {
+				return 3;
+			}
+			
+			#x = 0;
+			#y = 0;
+			#dir = 0;
+			
+			constructor(x, y, dir) {
+				this.#x = x;
+				this.#y = y;
+				this.#dir = (dir || Position.NORTH) % 4;
+			}
+			
+			face(dir) {
+				this.#dir = dir % 4;
+			}
+			
+			turn(times) {
+				this.#dir += times;
+				this.#dir %= 4;
+			}
+			
+			moveForward(spaces) {
+				spaces = spaces || 1;
+				this.#x += ((2 - this.#dir) % 2) * spaces;
+				this.#y += ((this.#dir - 1) % 2) * spaces;
+			}
+			
+			get coor() {
+				return {x: this.#x, y: this.#y};
+			}
+			
+			get dir() {
+				return this.#dir;
+			}
+		}
+		
+		// Tracks a constant line between two points.
+		class LineSegment {
+			#points;
+			
+			constructor(p1, p2) {
+				this.#points = [p1, p2];
+			}
+			
+			get length() {
+				return Math.sqrt(
+					Math.pow(this.#points[0].coor.x - this.#points[1].coor.x, 2) +
+					Math.pow(this.#points[0].coor.y - this.#points[1].coor.y, 2)
+				);
+			}
+			
+			isHoriz() {
+				return this.#points[0].coor.y === this.#points[1].coor.y;
+			}
+			
+			isVert() {
+				return this.#points[0].coor.x === this.#points[1].coor.x;
+			}
+			
+			get start() {
+				return this.#points[0];
+			}
+			
+			get end() {
+				return this.#points[1];
+			}
+			
+			get leftX() {
+				return Math.min(this.#points[0].coor.x, this.#points[1].coor.x);
+			}
+			
+			get rightX() {
+				return Math.max(this.#points[0].coor.x, this.#points[1].coor.x);
+			}
+			
+			get topY() {
+				return Math.min(this.#points[0].coor.y, this.#points[1].coor.y);
+			}
+			
+			get bottomY() {
+				return Math.max(this.#points[0].coor.y, this.#points[1].coor.y);
+			}
+			
+			get dir() {
+				if (this.#points[0].coor.x === this.#points[1].coor.x &&
+					this.#points[0].coor.y > this.#points[1].coor.y) {
+					return Position.NORTH;
+				} else if (this.#points[0].coor.x < this.#points[1].coor.x &&
+					this.#points[0].coor.y === this.#points[1].coor.y) {
+					return Position.EAST;
+				} else if (this.#points[0].coor.x === this.#points[1].coor.x &&
+					this.#points[0].coor.y < this.#points[1].coor.y) {
+					return Position.SOUTH;
+				} else if (this.#points[0].coor.x > this.#points[1].coor.x &&
+					this.#points[0].coor.y === this.#points[1].coor.y) {
+					return Position.WEST;
+				} else {
+					return -1;
+				}
+			}
+		}
+		
+		//Day 1
+		//Functions specific to Day 1 go here, etc.
+	</script>
+</head>
+
+<body>
+	<h1>Input File:</h1>
+	<input id="inputFile" type="file" accept=".xml"></input>
+	<div id="options" class="hidden">
+		<h1>Options:</h1>
+		<label for="day">Day:</label>
+		<select id="day"></select>
+		<label for="part">Part:</label>
+		<select id="part"></select>
+		<label for="content">Input</label>
+		<select id="content"></select>
+		<br />
+		<button id="run">Run</button>
+		<br />
+		<input id="useStopwatch" type="checkbox" />
+		<label for="useStopwatch">Stopwatch</label>
+	</div>
+	<h1>Answer: </h1>
+	<p>
+		<span id="answer"></span>
+		<pre id="answer_unformatted"></pre>
+	</p>
+	<div id="correct_answer" class="hidden">You got the expected answer! Well done!</div>
+	<div id="incorrect_answer" class="hidden">Uh oh! The answer is not what you expected! Double-check your code!</div>
+	<div id="stopwatch" class="hidden">
+		<label for="elapsedTime">Elapsed Time:</label>
+		<label id="elapsedTime"></label>
+	</div>
+</body>
+</html>

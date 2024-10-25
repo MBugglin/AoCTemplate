@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+
+<adventOfCode xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="advent.xsd">
+	<challenge>
+		<day>1</day>
+		<part>1</part>
+		<part>2</part>
+		<content name="sample" partOneExpectedAnswer="12345" partTwoExpectedAnswer="67890">Paste your raw samples and inputs here without modifications (no
+newlines, etc.). The only exceptions are if your samples or inputs contain ampersands &amp; less thans, in which case, you'll need to escape them, like this: &lt;
+Paste the contents in a separate notepad window first, then do a replace all to escape all instances of special characters.</content>
+		<content name="input" partOneExpectedAnswer="2147483647" partTwoExpectedAnswer="9007199254740991">Pretend this is the length of an essay.</content>
+	</challenge>
+</adventOfCode>
